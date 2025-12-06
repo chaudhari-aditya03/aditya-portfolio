@@ -1,159 +1,116 @@
+ * {
+      scroll-behavior: smooth;
+    }
 
-        /* Custom Variables & Initial Theme Setup */
-        :root {
-            --primary-bg: #020617;
-            --secondary-bg: #0a1128;
-            --accent-blue: #22d3ee;
-            --text-light: #e2e8f0;
-            --text-dark: #1e293b;
-            --scroll: 0;
-        }
-        
-        /* Dark Theme Variables */
-        .dark {
-            --primary-bg: #020617;
-            --secondary-bg: #0a1128;
-            --text-light: #e2e8f0;
-            --text-dark: #1e293b;
-        }
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #0b1120 0, #020617 45%, #000 100%);
+      color: #e2e8f0;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
 
-        /* Light Theme Variables */
-        .light {
-            --primary-bg: #f8fafc;
-            --secondary-bg: #e2e8f0;
-            --text-light: #1e293b;
-            --text-dark: #f8fafc;
-        }
+    .light body {
+      background: #f8fafc;
+      color: #0f172a;
+    }
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, var(--primary-bg), var(--secondary-bg), #0f1e47);
-            color: var(--text-light);
-            min-height: 100vh;
-            opacity: 0;
-            transition: background 0.5s, color 0.5s, opacity 0.5s ease-in;
-        }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
 
-        /* --- Scroll Progress Indicator CSS --- */
-        #progress-bar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #3b82f6, #22d3ee);
-            width: 0%;
-            z-index: 999;
-        }
+    .light .glass-card {
+      background: rgba(248, 250, 252, 0.92);
+      border-color: rgba(148, 163, 184, 0.4);
+    }
 
-        /* --- Custom Mouse Cursor CSS --- */
-        #mouse-cursor {
-            position: fixed;
-            width: 25px;
-            height: 25px;
-            border: 2px solid var(--accent-blue);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 9999;
-            opacity: 0;
-            transform: translate(-50%, -50%);
-            transition: opacity 0.15s, background 0.15s;
-            mix-blend-mode: exclusion;
-        }
+    /* Custom cursor (simple) */
+    #cursor-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #22d3ee;
+      position: fixed;
+      pointer-events: none;
+      z-index: 50;
+      transform: translate(-50%, -50%);
+      opacity: 0.8;
+    }
 
-        /* --- Parallax CSS --- */
-        .parallax {
-            transform: translateY(calc(var(--scroll) * 0.2px));
-        }
+    /* Scroll progress bar */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #22d3ee, #67e8f9);
+      width: 0;
+      z-index: 50;
+    }
 
-        /* --- Animated Gradient Border --- */
-        .gradient-border {
-            border: 2px solid transparent;
-            background: linear-gradient(var(--secondary-bg), var(--secondary-bg)),
-                        linear-gradient(90deg, #22d3ee, #3b82f6, #22d3ee);
-            background-size: 100% 100%, 200% 100%;
-            background-origin: border-box;
-            background-clip: padding-box, border-box;
-            animation: slide-border 3s linear infinite;
-        }
+    /* Hero gradient overlay */
+    .hero-overlay {
+      background: radial-gradient(circle at top, rgba(34,211,238,0.15), transparent 60%);
+    }
 
-        @keyframes slide-border {
-            to { background-position: 200% 0; }
-        }
+    /* Magnetic button feel (scale) */
+    .magnetic-btn {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
 
-        .navbar-scrolled {
-            background-color: var(--primary-bg); /* Use variable for theme compatibility */
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-            transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-        }
+    .magnetic-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 0 30px rgba(34,211,238,0.5);
+    }
 
-        /* Sliding Title Animation - Custom Code */
-        .slide-box {
-            height: 40px; 
-            overflow: hidden;
-            position: relative;
-        }
-        .slide-text {
-            position: absolute;
-            animation: slide 8s infinite ease-in-out;
-            font-weight: 700;
-            white-space: nowrap;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        @keyframes slide {
-            0%, 16% { transform: translateY(0); opacity: 1; }
-            20%, 36% { transform: translateY(-40px); opacity: 1; }
-            40%, 56% { transform: translateY(-80px); opacity: 1; }
-            60%, 76% { transform: translateY(-120px); opacity: 1; }
-            80%, 100% { transform: translateY(-160px); opacity: 0; }
-        }
+    /* Timeline line */
+    .timeline-line {
+      position: absolute;
+      left: 0.5rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, #22d3ee, transparent);
+    }
 
-        /* Glass Card Effect */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            transition: all 0.3s ease-in-out;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-        }
-        .glass-card:hover {
-            border-color: var(--accent-blue);
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 8px 30px rgba(34, 211, 238, 0.2);
-        }
-        
-        /* Timeline specific CSS */
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -32px;
-            top: 0;
-            width: 2px;
-            height: 100%;
-            background-color: var(--accent-blue);
-        }
-        .timeline-item:last-child::before {
-            height: 50%; /* Stops the line halfway on the last item */
-        }
-        .timeline-dot {
-            position: absolute;
-            left: -38px;
-            top: 0px;
-            width: 14px;
-            height: 14px;
-            background-color: var(--accent-blue);
-            border-radius: 50%;
-            border: 3px solid var(--secondary-bg);
-            z-index: 10;
-        }
+    .timeline-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: #22d3ee;
+      box-shadow: 0 0 12px rgba(34,211,238,0.8);
+    }
 
-        /* Neon Footer Icons */
-        .social-icon {
-            filter: drop-shadow(0 0 1px #fff);
-            transition: all 0.3s;
-        }
-        .social-icon:hover {
-            filter: drop-shadow(0 0 5px var(--accent-blue)) drop-shadow(0 0 10px var(--accent-blue));
-            transform: scale(1.1);
-        }
+    /* Back to top button */
+    #backToTop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    #backToTop.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* Mobile menu animation */
+    #mobileMenu {
+      transform: translateY(-100%);
+      transition: transform 0.25s ease;
+    }
+
+    #mobileMenu.open {
+      transform: translateY(0);
+    }
+
+    /* Particle canvas fix */
+    #tsparticles {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+    }

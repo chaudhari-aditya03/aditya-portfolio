@@ -1,496 +1,805 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth dark">
 <head>
-    <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Aditya | Full Stack Developer | Premium 2025 Portfolio</title> 
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aditya | Full Stack Developer</title>
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css"/>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.2/vanilla-tilt.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'bg-dark': '#020617',
+            'bg-card': 'rgba(15,23,42,0.85)',
+            'accent-cyan': '#22d3ee',
+            'accent-soft': '#67e8f9',
+          },
+          boxShadow: {
+            'glow': '0 0 40px rgba(34,211,238,0.4)',
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+  <!-- Custom Styles -->
+<link rel="stylesheet" href="css/style.css">
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <!-- tsParticles -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
 </head>
 
-<body class="dark">
+<body class="dark:bg-bg-dark dark:text-slate-100 text-slate-900">
 
-    <div id="progress-bar"></div>
-    <div id="mouse-cursor"></div>
-    <div id="tsparticles"></div>
+  <!-- Scroll progress -->
+  <div id="progress-bar"></div>
+  <!-- Cursor -->
+  <div id="cursor-dot"></div>
+  <!-- Particles -->
+  <div id="tsparticles"></div>
 
-    <div id="loader" class="fixed inset-0 flex items-center justify-center bg-[#020617] z-[9999]">
-      <div class="animate-spin text-cyan-400 text-5xl">
-        <i class="fa-solid fa-circle-notch"></i>
+  <!-- NAVBAR -->
+  <header class="fixed top-0 inset-x-0 z-40">
+    <nav id="navbar" class="max-w-6xl mx-auto flex items-center justify-between px-4 md:px-6 py-4 mt-2 rounded-2xl glass-card transition-all duration-300">
+      <a href="#home" class="flex items-center space-x-2">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent-cyan to-accent-soft flex items-center justify-center shadow-glow">
+          <span class="font-extrabold text-slate-900"><img src="img/logo.png" style="border-radius: 20%;" alt="Logo" class="w-6 h-6"></span>
+        </div>
+        <span class="font-bold text-lg tracking-wide">Aditya<span class="text-accent-cyan"></span></span>
+      </a>
+
+      <ul class="hidden md:flex items-center space-x-8 text-sm font-medium">
+        <li><a href="#home" class="hover:text-accent-cyan transition-colors">Home</a></li>
+        <li><a href="#about" class="hover:text-accent-cyan transition-colors">About</a></li>
+        <li><a href="#skills" class="hover:text-accent-cyan transition-colors">Skills</a></li>
+        <li><a href="#timeline" class="hover:text-accent-cyan transition-colors">Timeline</a></li>
+        <li><a href="#projects" class="hover:text-accent-cyan transition-colors">Projects</a></li>
+        <li><a href="#case-studies" class="hover:text-accent-cyan transition-colors">Case Studies</a></li>
+        <li><a href="#contact" class="hover:text-accent-cyan transition-colors">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center space-x-3">
+        <!-- Theme toggle -->
+        <button id="themeToggle" class="w-9 h-9 rounded-full border border-slate-500/40 flex items-center justify-center text-accent-cyan hover:bg-slate-800/60 transition">
+          <i class="fa-solid fa-moon text-sm" id="themeIcon"></i>
+        </button>
+
+        <!-- Mobile menu button -->
+        <button id="menuToggle" class="md:hidden w-9 h-9 rounded-full border border-slate-500/40 flex items-center justify-center text-accent-cyan hover:bg-slate-800/60 transition">
+          <i class="fa-solid fa-bars"></i>
+        </button>
       </div>
-    </div>
-    
-    <nav class="fixed top-0 w-full backdrop-blur-md bg-transparent px-10 py-5 z-50 flex justify-between items-center transition-all duration-300 ease-in-out" id="navbar">
-        <h1 class="text-3xl font-extrabold text-cyan-400 tracking-wide">Aditya.</h1>
-
-        <ul class="hidden md:flex space-x-10 text-lg font-medium">
-            <li><a href="#home" class="hover:text-cyan-400 transition-colors duration-300">Home</a></li>
-            <li><a href="#about" class="hover:text-cyan-400 transition-colors duration-300">About</a></li>
-            <li><a href="#skills" class="hover:text-cyan-400 transition-colors duration-300">Skills</a></li>
-            <li><a href="#timeline" class="hover:text-cyan-400 transition-colors duration-300">Timeline</a></li>
-            <li><a href="#projects" class="hover:text-cyan-400 transition-colors duration-300">Projects</a></li>
-            <li><a href="#contact" class="hover:text-cyan-400 transition-colors duration-300">Contact</a></li>
-        </ul>
-
-        <button class="text-xl text-cyan-400 hidden md:block" id="theme-toggle">
-            <i class="fa-solid fa-moon"></i> 
-        </button>
-        
-        <button class="md:hidden text-cyan-400 text-3xl focus:outline-none" id="mobile-menu-button">
-            &#9776;
-        </button>
     </nav>
 
-    <div id="mobile-menu" class="fixed inset-0 bg-[#020617]/95 backdrop-blur-lg z-40 hidden flex-col items-center justify-center space-y-8 text-2xl font-bold transition-transform duration-300 ease-in-out transform -translate-x-full">
-        <button class="absolute top-6 right-10 text-cyan-400 text-4xl focus:outline-none" id="close-mobile-menu">&times;</button>
-        <a href="#home" class="hover:text-cyan-400 transition-colors duration-300" onclick="closeMobileMenu()">Home</a>
-        <a href="#about" class="hover:text-cyan-400 transition-colors duration-300" onclick="closeMobileMenu()">About</a>
-        <a href="#skills" class="hover:text-cyan-400 transition-colors duration-300" onclick="closeMobileMenu()">Skills</a>
-        <a href="#timeline" class="hover:text-cyan-400 transition-colors duration-300" onclick="closeMobileMenu()">Timeline</a>
-        <a href="#projects" class="hover:text-cyan-400 transition-colors duration-300" onclick="closeMobileMenu()">Projects</a>
-        <a href="#contact" class="hover:text-cyan-400 transition-colors duration-300" onclick="closeMobileMenu()">Contact</a>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="md:hidden fixed inset-x-0 top-0 bg-bg-dark/95 backdrop-blur-xl z-30 pt-20 pb-6">
+      <div class="max-w-6xl mx-auto px-6 flex flex-col space-y-4 text-lg font-medium">
+        <a href="#home" class="py-2 border-b border-slate-800 hover:text-accent-cyan" onclick="toggleMobile(false)">Home</a>
+        <a href="#about" class="py-2 border-b border-slate-800 hover:text-accent-cyan" onclick="toggleMobile(false)">About</a>
+        <a href="#skills" class="py-2 border-b border-slate-800 hover:text-accent-cyan" onclick="toggleMobile(false)">Skills</a>
+        <a href="#timeline" class="py-2 border-b border-slate-800 hover:text-accent-cyan" onclick="toggleMobile(false)">Timeline</a>
+        <a href="#projects" class="py-2 border-b border-slate-800 hover:text-accent-cyan" onclick="toggleMobile(false)">Projects</a>
+        <a href="#case-studies" class="py-2 border-b border-slate-800 hover:text-accent-cyan" onclick="toggleMobile(false)">Case Studies</a>
+        <a href="#achievements" class="py-2 border-b border-slate-800 hover:text-accent-cyan" onclick="toggleMobile(false)">Achievements</a>
+        <a href="#contact" class="py-2 hover:text-accent-cyan" onclick="toggleMobile(false)">Contact</a>
+      </div>
     </div>
+  </header>
 
-    <section id="home" class="relative h-screen flex justify-center items-center text-center px-6 overflow-hidden">
-        
-        <div class="relative z-10 max-w-4xl">
-            
-            <div class="profile-img-container" data-aos="zoom-in" data-aos-delay="50">
-                <img src="https://ui-avatars.com/api/?name=Aditya+Chaudhari&background=1c3144&color=22d3ee&size=250&font-size=0.33" alt="Aditya Profile Photo" class="w-full h-full object-cover">
+  <!-- MAIN CONTENT -->
+  <main class="pt-28 md:pt-32 relative">
+
+    <!-- HERO -->
+    <section id="home" class="relative max-w-6xl mx-auto px-4 md:px-6 py-16 md:py-24">
+      <div class="absolute inset-0 hero-overlay pointer-events-none -z-10"></div>
+
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <!-- Left text -->
+        <div data-aos="fade-right" data-aos-duration="700">
+          <p class="text-xs tracking-[0.25em] uppercase text-slate-400 mb-4">Full Stack Developer • Java • Spring Boot • MERN</p>
+
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight mb-4">
+            Building <span class="text-accent-cyan">scalable</span>,<br class="hidden sm:block">
+            <span class="text-accent-soft">secure</span> &amp;
+            <span class="text-accent-cyan">data-driven</span> solutions.
+          </h1>
+
+          <p class="text-sm md:text-base text-slate-400 leading-relaxed mb-6 max-w-xl">
+            I’m <span class="font-semibold text-slate-100">Aditya Chaudhari</span>, a full stack engineer specializing in
+            <b>Java &amp; Spring Boot</b>, <b>Java EE</b>, and the <b>MERN</b> stack — with a strong focus on
+            performance optimization, security, and clean architecture.
+          </p>
+
+          <!-- Roles slider-like (static list but stylized) -->
+          <div class="flex flex-wrap gap-2 mb-7 text-[0.72rem] uppercase tracking-wide text-slate-300">
+            <span class="px-3 py-1 rounded-full border border-accent-cyan/40 bg-slate-900/60">
+              Full Stack Engineer
+            </span>
+            <span class="px-3 py-1 rounded-full border border-accent-cyan/30 bg-slate-900/60">
+              Java &amp; Spring Boot
+            </span>
+            <span class="px-3 py-1 rounded-full border border-accent-cyan/30 bg-slate-900/60">
+              Cloud-Ready Systems
+            </span>
+            <span class="px-3 py-1 rounded-full border border-accent-cyan/30 bg-slate-900/60">
+              MERN &amp; Java EE
+            </span>
+          </div>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap gap-4 items-center">
+            <a href="#projects" class="magnetic-btn inline-flex items-center px-6 py-3 rounded-full bg-accent-cyan text-slate-900 font-semibold text-sm shadow-glow">
+              <i class="fa-solid fa-code mr-2"></i> View Projects
+            </a>
+            <a href="#resume-section" class="magnetic-btn inline-flex items-center px-6 py-3 rounded-full border border-accent-cyan/70 text-accent-cyan text-sm font-semibold">
+              <i class="fa-solid fa-file-arrow-down mr-2"></i> Download Resume
+            </a>
+          </div>
+
+          <!-- Quick stats -->
+          <div class="mt-8 grid grid-cols-3 gap-4 text-xs text-slate-400">
+            <div>
+              <p class="text-xl font-bold text-accent-cyan">100+</p>
+              <p>DSA Problems</p>
+            </div>
+            <div>
+              <p class="text-xl font-bold text-accent-cyan">10+</p>
+              <p>Java Projects</p>
+            </div>
+            <div>
+              <p class="text-xl font-bold text-accent-cyan">3+</p>
+              <p>Major Systems</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: profile card -->
+        <div class="relative flex justify-center lg:justify-end" data-aos="fade-left" data-aos-duration="700">
+          <div class="w-64 h-64 md:w-72 md:h-72 rounded-3xl glass-card shadow-glow flex flex-col items-center justify-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-accent-cyan/15 via-transparent to-fuchsia-500/10 pointer-events-none"></div>
+            <img
+              src="img/aditya.png" style="margin-bottom: 10px;" alt="Aditya Profile"
+              class="w-28 h-28 rounded-3xl border-2 border-accent-cyan/60 mb-3 object-cover z-10"
+            />
+            <h2 class="font-semibold text-lg z-10">Aditya Chaudhari</h2>
+            <p class="text-xs text-slate-400 mb-3 z-10">Full Stack Developer • Java | Spring Boot | MERN</p>
+
+            <div class="flex space-x-3 z-10">
+              <a href="https://github.com/chaudhari-aditya03" target="_blank" class="w-9 h-9 rounded-full border border-slate-600 flex items-center justify-center hover:border-accent-cyan hover:text-accent-cyan transition">
+                <i class="fa-brands fa-github text-lg"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/aditya-chaudhari-b9767a36a/" target="_blank" class="w-9 h-9 rounded-full border border-slate-600 flex items-center justify-center hover:border-accent-cyan hover:text-accent-cyan transition">
+                <i class="fa-brands fa-linkedin-in text-lg"></i>
+              </a>
+              <a href="mailto:adityachaudhariedu312005@gmail.com" class="w-9 h-9 rounded-full border border-slate-600 flex items-center justify-center hover:border-accent-cyan hover:text-accent-cyan transition">
+                <i class="fa-solid fa-envelope text-lg"></i>
+              </a>
             </div>
 
-            <h2 class="text-4xl md:text-7xl font-extrabold mb-3 leading-tight text-white reveal-text parallax" data-aos="fade-up" data-aos-delay="100">
-                Hi, I’m <span class="text-cyan-400 drop-shadow-lg">Aditya</span>
-            </h2>
+            <div class="absolute -bottom-10 -right-10 w-24 h-24 rounded-full border border-accent-cyan/30"></div>
+            <div class="absolute -top-6 -left-6 w-16 h-16 rounded-3xl border border-accent-soft/40"></div>
+          </div>
+        </div>
+      </div>
 
-            <div class="slide-box text-2xl md:text-4xl text-cyan-300 mt-2" data-aos="fade-up" data-aos-delay="200">
-                <div class="slide-text">
-                    <b class="text-xl md:text-4xl">Full Stack Engineer</b><br>
-                    <b class="text-xl md:text-4xl">Java & Spring Boot Expert</b><br>
-                    <b class="text-xl md:text-4xl">Cloud-Native Developer</b><br>
-                    <b class="text-xl md:text-4xl">MERN & Java EE Solutions</b>
-                </div>
+      <div class="mt-12 flex justify-center">
+        <span class="text-accent-cyan/70 animate-bounce text-xl">
+          <i class="fa-solid fa-angles-down"></i>
+        </span>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="max-w-6xl mx-auto px-4 md:px-6 py-16">
+      <div class="mb-10 text-center" data-aos="fade-up">
+        <h2 class="text-2xl md:text-3xl font-bold mb-2">
+          About <span class="text-accent-cyan">Me</span> &amp; My Value
+        </h2>
+        <p class="text-xs md:text-sm text-slate-400">
+          Turning computer science foundations into production-ready, impactful software systems.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Education / Training -->
+        <div class="glass-card rounded-2xl p-6 md:p-7" data-aos="fade-right">
+          <h3 class="text-lg md:text-xl font-semibold mb-4 flex items-center">
+            <i class="fa-solid fa-graduation-cap text-accent-cyan mr-3"></i>
+            Education &amp; Focused Training
+          </h3>
+          <ul class="space-y-3 text-sm text-slate-300">
+            <li>
+              <b>M.Sc. Computer Science (Pursuing)</b> – strengthening theoretical foundations in algorithms, systems, and software engineering.
+            </li>
+            <li>
+              <b>B.Sc. Computer Science (2025)</b> – solid base in core CS concepts, data structures, DBMS, and software design.
+            </li>
+            <li>
+              <b>Full Stack Development Course (UpGrad – Pursuing)</b> – industry-driven deep dive into end-to-end web development.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Impact snapshot -->
+        <div class="glass-card rounded-2xl p-6 md:p-7" data-aos="fade-left">
+          <h3 class="text-lg md:text-xl font-semibold mb-4 flex items-center">
+            <i class="fa-solid fa-chart-line text-accent-cyan mr-3"></i>
+            Professional Impact Snapshot
+          </h3>
+          <ul class="space-y-3 text-sm text-slate-300">
+            <li>
+              <b>Efficiency Gains:</b> Designed a custom caching layer for a Java EE Police Portal, reducing average API latency by <b>~40ms</b> and enabling <b>3×</b> higher concurrent users.
+            </li>
+            <li>
+              <b>Cost Optimization:</b> Architected a MERN-based platform with a serverless-friendly design, projected to reduce hosting costs by <b>20%</b>.
+            </li>
+            <li>
+              <b>Algorithmic Depth:</b> Solved <b>300+ DSA problems</b> across LeetCode, HackerRank, and CodeStudio, with emphasis on time/space trade-offs.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="max-w-6xl mx-auto px-4 md:px-6 py-16">
+      <div class="mb-10 text-center" data-aos="fade-up">
+        <h2 class="text-2xl md:text-3xl font-bold mb-2">
+          Core <span class="text-accent-cyan">Competencies</span> &amp; Tools
+        </h2>
+        <p class="text-xs md:text-sm text-slate-400">
+          A balanced stack across backend, frontend, databases, DevOps, and problem-solving.
+        </p>
+      </div>
+
+      <div class="space-y-10">
+        <!-- Coding & Foundation -->
+        <div data-aos="fade-up" data-aos-delay="50">
+          <h3 class="text-base md:text-lg font-semibold mb-4 flex items-center">
+            <i class="fa-solid fa-code text-accent-cyan mr-3"></i>
+            1. Coding &amp; Foundations
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 text-xs">
+            <div class="glass-card rounded-xl p-3 flex flex-col items-center">
+              <img src="https://skillicons.dev/icons?i=java" class="w-8 h-8 mb-2" alt="Java">
+              <span>Java</span>
             </div>
+            <div class="glass-card rounded-xl p-3 flex flex-col items-center">
+              <img src="https://skillicons.dev/icons?i=js" class="w-8 h-8 mb-2" alt="JavaScript">
+              <span>JavaScript</span>
+            </div>
+            <div class="glass-card rounded-xl p-3 flex flex-col items-center">
+              <img src="https://skillicons.dev/icons?i=cpp" class="w-8 h-8 mb-2" alt="C++">
+              <span>C/C++</span>
+            </div>
+            <div class="glass-card rounded-xl p-3 flex flex-col items-center">
+              <img src="https://skillicons.dev/icons?i=cs" class="w-8 h-8 mb-2" alt="C#">
+              <span>C#/.NET</span>
+            </div>
+            <div class="glass-card rounded-xl p-3 flex flex-col items-center">
+              <img src="https://skillicons.dev/icons?i=python" class="w-8 h-8 mb-2" alt="Python">
+              <span>Python</span>
+            </div>
+            <div class="glass-card rounded-xl p-3 flex flex-col items-center">
+              <img src="https://skillicons.dev/icons?i=php" class="w-8 h-8 mb-2" alt="PHP">
+              <span>PHP</span>
+            </div>
+          </div>
+        </div>
 
-            <p class="max-w-3xl mx-auto mt-6 text-blue-200/80 leading-relaxed text-lg" data-aos="fade-up" data-aos-delay="300">
-                Committed to building <b>scalable, secure, and data-driven solutions</b>. Experienced in end-to-end development across <b>Java, Spring Boot, and MERN</b> stacks.
+        <!-- Frameworks & Backend -->
+        <div data-aos="fade-up" data-aos-delay="100">
+          <h3 class="text-base md:text-lg font-semibold mb-4 flex items-center">
+            <i class="fa-solid fa-server text-accent-cyan mr-3"></i>
+            2. Frameworks &amp; Backend
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 text-xs">
+            <div class="glass-card rounded-xl p-3 flex flex-col items-center">
+              <img src="https://skillicons.dev/icons?i=springboot" class="w-8 h-8 mb-2" alt="Spring Boot">
+              <span>Spring Boot</span>
+            </div>
+            <div class="glass-card rounded-xl p-3 flex flex-col items-center">
+              <img src="https://skillicons.dev/icons?i=react" class="w-8 h-8 mb-2" alt="React">
+              <span>React.js</span>
+            </div>
+            <div class="glass-card rounded-xl p-3 flex flex-col items-center">
+              <img src="https://skillicons.dev/icons?i=nodejs" class="w-8 h-8 mb-2" alt="Node">
+              <span>Node / Express</span>
+            </div>
+            <div class="glass-card rounded-xl p-3 flex flex-col items-center">
+              <img src="https://skillicons.dev/icons?i=tailwind" class="w-8 h-8 mb-2" alt="Tailwind">
+              <span>Tailwind CSS</span>
+            </div>
+            <div class="glass-card rounded-xl p-3 flex flex-col items-center">
+              <img src="https://skillicons.dev/icons?i=hibernate" class="w-8 h-8 mb-2" alt="Hibernate">
+              <span>Hibernate</span>
+            </div>
+            <div class="glass-card rounded-xl p-3 flex flex-col items-center">
+              <img src="https://skillicons.dev/icons?i=bootstrap" class="w-8 h-8 mb-2" alt="Bootstrap">
+              <span>Bootstrap</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Databases & DevOps -->
+        <div data-aos="fade-up" data-aos-delay="150">
+          <h3 class="text-base md:text-lg font-semibold mb-4 flex items-center">
+            <i class="fa-solid fa-cloud text-accent-cyan mr-3"></i>
+            3. Databases, Cloud &amp; DevOps
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 text-xs">
+            <div class="glass-card rounded-xl p-3 flex flex-col items-center">
+              <img src="https://skillicons.dev/icons?i=mysql" class="w-8 h-8 mb-2" alt="MySQL">
+              <span>MySQL</span>
+            </div>
+            <div class="glass-card rounded-xl p-3 flex flex-col items-center">
+              <img src="https://skillicons.dev/icons?i=mongodb" class="w-8 h-8 mb-2" alt="MongoDB">
+              <span>MongoDB</span>
+            </div>
+            <div class="glass-card rounded-xl p-3 flex flex-col items-center">
+              <img src="https://skillicons.dev/icons?i=aws" class="w-8 h-8 mb-2" alt="AWS">
+              <span>AWS (Basics)</span>
+            </div>
+            <div class="glass-card rounded-xl p-3 flex flex-col items-center">
+              <img src="https://skillicons.dev/icons?i=docker" class="w-8 h-8 mb-2" alt="Docker">
+              <span>Docker</span>
+            </div>
+            <div class="glass-card rounded-xl p-3 flex flex-col items-center">
+              <img src="https://skillicons.dev/icons?i=git" class="w-8 h-8 mb-2" alt="Git">
+              <span>Git / GitHub</span>
+            </div>
+            <div class="glass-card rounded-xl p-3 flex flex-col items-center">
+              <img src="https://skillicons.dev/icons?i=postman" class="w-8 h-8 mb-2" alt="Postman">
+              <span>Postman</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section id="timeline" class="max-w-6xl mx-auto px-4 md:px-6 py-16">
+      <div class="mb-10 text-center" data-aos="fade-up">
+        <h2 class="text-2xl md:text-3xl font-bold mb-2">
+          Growth <span class="text-accent-cyan">Timeline</span>
+        </h2>
+        <p class="text-xs md:text-sm text-slate-400">
+          How my skills evolved from strong foundations to full-stack and cloud-ready systems.
+        </p>
+      </div>
+
+      <div class="relative pl-8 md:pl-10 max-w-3xl mx-auto">
+        <span class="timeline-line hidden md:block"></span>
+
+        <!-- 2023 -->
+        <div class="relative mb-10" data-aos="fade-right">
+          <div class="absolute -left-2 top-1 hidden md:block">
+            <div class="timeline-dot"></div>
+          </div>
+          <p class="text-xs text-slate-400 mb-1">2023</p>
+          <h3 class="font-semibold text-sm md:text-base text-accent-cyan mb-2">Foundation &amp; Core Skills</h3>
+          <p class="text-xs md:text-sm text-slate-300">
+            Mastered <b>Core Java, OOP</b>, and relational data handling using <b>JDBC / SQL</b>. Solved the first <b>100+ DSA problems</b>, focusing on arrays, strings, and basic recursion.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-3 text-[0.65rem]">
+            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-accent-cyan/40">Core Java</span>
+            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-accent-cyan/40">OOP</span>
+            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-accent-cyan/40">JDBC / SQL</span>
+          </div>
+        </div>
+
+        <!-- 2024 -->
+        <div class="relative mb-10" data-aos="fade-left">
+          <div class="absolute -left-2 top-1 hidden md:block">
+            <div class="timeline-dot"></div>
+          </div>
+          <p class="text-xs text-slate-400 mb-1">2024</p>
+          <h3 class="font-semibold text-sm md:text-base text-accent-cyan mb-2">Full Stack Java &amp; Project Delivery</h3>
+          <p class="text-xs md:text-sm text-slate-300">
+            Built full-stack apps using <b>Java EE (JSP/Servlets)</b> and <b>MySQL</b>. Delivered major projects like a <b>Police Portal</b> using a custom MVC pattern, focusing on robust architecture, security, and scalability.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-3 text-[0.65rem]">
+            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-accent-cyan/40">Java EE</span>
+            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-accent-cyan/40">JSP / Servlets</span>
+            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-accent-cyan/40">MySQL</span>
+            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-accent-cyan/40">Project Delivery</span>
+          </div>
+        </div>
+
+        <!-- 2025 -->
+        <div class="relative mb-4" data-aos="fade-right">
+          <div class="absolute -left-2 top-1 hidden md:block">
+            <div class="timeline-dot"></div>
+          </div>
+          <p class="text-xs text-slate-400 mb-1">2025</p>
+          <h3 class="font-semibold text-sm md:text-base text-accent-cyan mb-2">Modern Stacks, Cloud &amp; Architecture</h3>
+          <p class="text-xs md:text-sm text-slate-300">
+            Deepened expertise in <b>Spring Boot microservices</b> and the <b>MERN stack</b>. Introduced containerization with <b>Docker</b> and explored <b>AWS</b> for cloud-native deployment.
+            Enrolled in <b>UpGrad Full Stack</b> for industry-aligned learning.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-3 text-[0.65rem]">
+            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-accent-cyan/40">Spring Boot</span>
+            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-accent-cyan/40">MERN Stack</span>
+            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-accent-cyan/40">Microservices</span>
+            <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-accent-cyan/40">Docker / AWS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="max-w-6xl mx-auto px-4 md:px-6 py-16">
+      <div class="mb-10 text-center" data-aos="fade-up">
+        <h2 class="text-2xl md:text-3xl font-bold mb-2">
+          Featured <span class="text-accent-cyan">Projects</span>
+        </h2>
+        <p class="text-xs md:text-sm text-slate-400">
+          Production-style projects with a clear focus on architecture, scalability, and measurable impact.
+        </p>
+      </div>
+
+      <div class="space-y-10">
+        <!-- Project 1 -->
+        <article class="glass-card rounded-2xl p-6 md:p-7 grid lg:grid-cols-2 gap-6 items-center" data-aos="zoom-in">
+          <div class="relative">
+            <div class="w-full h-56 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center border border-accent-cyan/40">
+              <i class="fa-solid fa-shield-halved text-4xl text-accent-cyan"></i>
+              <span class="absolute top-3 right-3 text-[0.6rem] px-2 py-1 rounded-full bg-emerald-500/80 text-slate-900 font-semibold">
+                MVP Deployed
+              </span>
+            </div>
+            <p class="text-[0.7rem] text-slate-500 mt-2 text-center">Police management portal — admin, officer & civilian workflows.</p>
+          </div>
+
+          <div>
+            <h3 class="text-lg md:text-xl font-semibold mb-2">
+              Java Police Portal (Government-Style System)
+            </h3>
+            <p class="text-xs md:text-sm text-slate-300 mb-3">
+              A full-scale police management system built with <b>Java EE</b>, enabling civilians to file complaints, officers to manage cases, and admins to monitor the entire workflow.
             </p>
+            <ul class="text-xs text-slate-300 space-y-1 mb-3 list-disc list-inside">
+              <li>Custom MVC architecture using JSP/Servlets for maintainability.</li>
+              <li>Role-based authentication for civilians, officers, and admins.</li>
+              <li>Optimized queries and caching layer to reduce average API latency by ~40ms and support 3× more concurrent users.</li>
+            </ul>
 
-            <div class="mt-10 flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6" data-aos="fade-up" data-aos-delay="400">
-                <a href="#projects" class="magnetic px-10 py-4 bg-cyan-400 text-black font-bold rounded-full shadow-lg hover:bg-cyan-300 transition-all duration-300 transform hover:-translate-y-1 hover:scale-105">
-                    View My Projects
-                </a>
-                <a href="#resume-section" class="magnetic px-10 py-4 border-2 border-cyan-400 text-cyan-300 rounded-full hover:bg-cyan-400 hover:text-black transition-all duration-300 transform hover:-translate-y-1 hover:scale-105">
-                    Download Resume
-                </a>
-            </div>
-        </div>
-
-        <div class="absolute bottom-10 w-full flex justify-center z-20">
-          <span class="animate-bounce text-cyan-300 text-3xl opacity-70">
-            <i class="fa-solid fa-angles-down"></i>
-          </span>
-        </div>
-    </section>
-
-    <section id="about" class="py-20 px-6 md:px-10 bg-[var(--secondary-bg)]/60 transition-colors duration-500">
-        <h2 class="text-4xl md:text-5xl font-bold text-center text-cyan-400 mb-12" data-aos="fade-up">About Me & My Value</h2>
-        <div class="max-w-4xl mx-auto text-lg leading-relaxed text-center">
-            
-            <div class="glass-card p-6 rounded-xl mt-8 text-left border-2 border-cyan-400/50" data-aos="fade-up" data-aos-delay="100">
-                <h3 class="text-2xl font-bold text-cyan-400 mb-3"><i class="fa-solid fa-graduation-cap mr-2"></i> Education & Focused Training</h3>
-                <ul class="list-disc list-inside space-y-3 text-base text-[var(--text-light)]/90">
-                    <li><b>M.Sc. Computer Science (Pursuing)</b>: Advancing theoretical knowledge.</li>
-                    <li><b>B.Sc. Computer Science (Passout 2025)</b>: Strong foundation in CS principles.</li>
-                    <li><b>Full Stack Development Course (UpGrad)</b>: Currently pursuing specialized, intensive training.</li>
-                </ul>
+            <div class="flex flex-wrap gap-2 mb-4 text-[0.65rem]">
+              <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-accent-cyan/40">Java EE</span>
+              <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-accent-cyan/40">JSP / Servlets</span>
+              <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-accent-cyan/40">MySQL</span>
+              <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-accent-cyan/40">Custom MVC</span>
             </div>
 
-            <p class="mt-8 mb-6" data-aos="fade-up" data-aos-delay="200">
-                I specialize in full-stack development with a strong emphasis on <b>performance optimization</b> and <b>robust security</b>. My engineering philosophy centers on <b>delivering tangible business impact</b>—not just writing code.
+            <div class="flex flex-wrap gap-3 text-xs">
+              <a href="#" class="magnetic-btn inline-flex items-center px-4 py-2 rounded-full bg-accent-cyan text-slate-900 font-semibold">
+                <i class="fa-solid fa-up-right-from-square mr-2"></i> Live Demo
+              </a>
+              <a href="#" class="magnetic-btn inline-flex items-center px-4 py-2 rounded-full border border-accent-cyan/70 text-accent-cyan font-semibold">
+                <i class="fa-brands fa-github mr-2"></i> View Code
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="glass-card rounded-2xl p-6 md:p-7 grid lg:grid-cols-2 gap-6 items-center" data-aos="zoom-in" data-aos-delay="100">
+          <div class="order-2 lg:order-1">
+            <h3 class="text-lg md:text-xl font-semibold mb-2">
+              MERN E-Commerce Platform (Scalable Design)
+            </h3>
+            <p class="text-xs md:text-sm text-slate-300 mb-3">
+              A full-featured e-commerce platform built using the <b>MERN stack</b>, focused on modular design, scalability, and modern user experience.
             </p>
+            <ul class="text-xs text-slate-300 space-y-1 mb-3 list-disc list-inside">
+              <li>Modular microservice-friendly backend with REST APIs and JWT-based authentication.</li>
+              <li>Real-time inventory tracking and efficient MongoDB indexing for fast queries.</li>
+              <li>Architecture planned to achieve 99.9% API uptime and ~20% cost savings on cloud hosting.</li>
+            </ul>
 
-            <div class="glass-card p-6 rounded-xl mt-8 text-left" data-aos="fade-up" data-aos-delay="300">
-                <h3 class="text-2xl font-bold text-cyan-400 mb-3"><i class="fa-solid fa-chart-line mr-2"></i> Professional Impact Snapshot</h3>
-                <ul class="list-disc list-inside space-y-3 text-base text-[var(--text-light)]/90">
-                    <li>
-                        <b>Efficiency Gain:</b> Developed a custom caching layer (Java EE) for the Police Portal project, <b>reducing average API latency by 40ms</b> and supporting <b>3x higher concurrent users</b>.
-                    </li>
-                    <li>
-                        <b>Cost Reduction:</b> Implemented serverless architecture migration planning (MERN Stack project), projected to <b>cut hosting costs by 20%</b>.
-                    </li>
-                    <li>
-                        <b>DSA Focus:</b> <b>300+</b> coding problems solved across LeetCode, HackerRank, and CodeStudio, ensuring mastery of complexity and optimization.
-                    </li>
-                </ul>
+            <div class="flex flex-wrap gap-2 mb-4 text-[0.65rem]">
+              <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-accent-cyan/40">React.js</span>
+              <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-accent-cyan/40">Node / Express</span>
+              <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-accent-cyan/40">MongoDB</span>
+              <span class="px-2 py-1 rounded-full bg-slate-800/80 border border-accent-cyan/40">JWT Auth</span>
             </div>
-        </div>
+
+            <div class="flex flex-wrap gap-3 text-xs">
+              <a href="#" class="magnetic-btn inline-flex items-center px-4 py-2 rounded-full bg-accent-cyan text-slate-900 font-semibold">
+                <i class="fa-solid fa-up-right-from-square mr-2"></i> Live Demo
+              </a>
+              <a href="#" class="magnetic-btn inline-flex items-center px-4 py-2 rounded-full border border-accent-cyan/70 text-accent-cyan font-semibold">
+                <i class="fa-brands fa-github mr-2"></i> View Code
+              </a>
+            </div>
+          </div>
+
+          <div class="relative order-1 lg:order-2">
+            <div class="w-full h-56 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center border border-accent-cyan/40">
+              <i class="fa-solid fa-cart-shopping text-4xl text-accent-cyan"></i>
+              <span class="absolute top-3 right-3 text-[0.6rem] px-2 py-1 rounded-full bg-amber-500/90 text-slate-900 font-semibold">
+                In Progress
+              </span>
+            </div>
+            <p class="text-[0.7rem] text-slate-500 mt-2 text-center">Modern MERN-based storefront with real-time state.</p>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <section id="skills" class="py-20 px-6 md:px-10">
-        <h2 class="text-4xl md:text-5xl font-bold text-center text-cyan-400 mb-12" data-aos="fade-up">Core Competencies & Tools</h2>
+    <!-- CASE STUDIES -->
+    <section id="case-studies" class="max-w-6xl mx-auto px-4 md:px-6 py-16">
+      <div class="mb-10 text-center" data-aos="fade-up">
+        <h2 class="text-2xl md:text-3xl font-bold mb-2">
+          Technical <span class="text-accent-cyan">Case Studies</span>
+        </h2>
+        <p class="text-xs md:text-sm text-slate-400">
+          Explaining <b>how</b> I think about architecture, performance, and problem-solving.
+        </p>
+      </div>
 
-        <div class="max-w-6xl mx-auto space-y-12">
-            <div data-aos="fade-up" data-aos-delay="100">
-                <h3 class="text-3xl font-bold text-white mb-6 border-b border-cyan-400/30 pb-2"><i class="fa-solid fa-code mr-2"></i> 1. Coding & Foundation</h3>
-                <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-6">
-                    <div class="skill-item text-center p-4 rounded-xl text-lg font-semibold glass-card" data-tilt data-tilt-max="10"><img class="w-12 h-12 mx-auto mb-2" src="https://skillicons.dev/icons?i=java" alt="Java Logo">Java</div>
-                    <div class="skill-item text-center p-4 rounded-xl text-lg font-semibold glass-card" data-tilt data-tilt-max="10"><img class="w-12 h-12 mx-auto mb-2" src="https://skillicons.dev/icons?i=js" alt="JavaScript Logo">JavaScript</div>
-                    <div class="skill-item text-center p-4 rounded-xl text-lg font-semibold glass-card" data-tilt data-tilt-max="10"><img class="w-12 h-12 mx-auto mb-2" src="https://skillicons.dev/icons?i=cpp" alt="C++ Logo">C/C++</div>
-                    <div class="skill-item text-center p-4 rounded-xl text-lg font-semibold glass-card" data-tilt data-tilt-max="10"><img class="w-12 h-12 mx-auto mb-2" src="https://skillicons.dev/icons?i=cs" alt="C# Logo">C#/.NET</div>
-                    <div class="skill-item text-center p-4 rounded-xl text-lg font-semibold glass-card" data-tilt data-tilt-max="10"><img class="w-12 h-12 mx-auto mb-2" src="https://skillicons.dev/icons?i=python" alt="Python Logo">Python</div>
-                    <div class="skill-item text-center p-4 rounded-xl text-lg font-semibold glass-card" data-tilt data-tilt-max="10"><img class="w-12 h-12 mx-auto mb-2" src="https://skillicons.dev/icons?i=php" alt="PHP Logo">PHP</div>
-                </div>
-            </div>
-
-            <div data-aos="fade-up" data-aos-delay="200">
-                <h3 class="text-3xl font-bold text-white mb-6 border-b border-cyan-400/30 pb-2"><i class="fa-solid fa-server mr-2"></i> 2. Frameworks & Backend</h3>
-                <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-6">
-                    <div class="skill-item text-center p-4 rounded-xl text-lg font-semibold glass-card" data-tilt data-tilt-max="10"><img class="w-12 h-12 mx-auto mb-2" src="https://skillicons.dev/icons?i=springboot" alt="Spring Boot Logo">Spring Boot</div>
-                    <div class="skill-item text-center p-4 rounded-xl text-lg font-semibold glass-card" data-tilt data-tilt-max="10"><img class="w-12 h-12 mx-auto mb-2" src="https://skillicons.dev/icons?i=react" alt="React Logo">React.js</div>
-                    <div class="skill-item text-center p-4 rounded-xl text-lg font-semibold glass-card" data-tilt data-tilt-max="10"><img class="w-12 h-12 mx-auto mb-2" src="https://skillicons.dev/icons?i=nodejs" alt="Node.js Logo">Node.js/Express</div>
-                    <div class="skill-item text-center p-4 rounded-xl text-lg font-semibold glass-card" data-tilt data-tilt-max="10"><img class="w-12 h-12 mx-auto mb-2" src="https://skillicons.dev/icons?i=tailwind" alt="Tailwind CSS Logo">Tailwind CSS</div>
-                    <div class="skill-item text-center p-4 rounded-xl text-lg font-semibold glass-card" data-tilt data-tilt-max="10"><img class="w-12 h-12 mx-auto mb-2" src="https://skillicons.dev/icons?i=hibernate" alt="Hibernate Logo">Hibernate</div>
-                    <div class="skill-item text-center p-4 rounded-xl text-lg font-semibold glass-card" data-tilt data-tilt-max="10"><img class="w-12 h-12 mx-auto mb-2" src="https://skillicons.dev/icons?i=bootstrap" alt="Bootstrap Logo">Bootstrap</div>
-                </div>
-            </div>
-
-            <div data-aos="fade-up" data-aos-delay="300">
-                <h3 class="text-3xl font-bold text-white mb-6 border-b border-cyan-400/30 pb-2"><i class="fa-solid fa-cloud mr-2"></i> 3. Databases, Cloud & DevOps</h3>
-                <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-6">
-                    <div class="skill-item text-center p-4 rounded-xl text-lg font-semibold glass-card" data-tilt data-tilt-max="10"><img class="w-12 h-12 mx-auto mb-2" src="https://skillicons.dev/icons?i=mysql" alt="MySQL Logo">MySQL</div>
-                    <div class="skill-item text-center p-4 rounded-xl text-lg font-semibold glass-card" data-tilt data-tilt-max="10"><img class="w-12 h-12 mx-auto mb-2" src="https://skillicons.dev/icons?i=mongodb" alt="MongoDB Logo">MongoDB</div>
-                    <div class="skill-item text-center p-4 rounded-xl text-lg font-semibold glass-card" data-tilt data-tilt-max="10"><img class="w-12 h-12 mx-auto mb-2" src="https://skillicons.dev/icons?i=aws" alt="AWS Logo">AWS (Basic)</div>
-                    <div class="skill-item text-center p-4 rounded-xl text-lg font-semibold glass-card" data-tilt data-tilt-max="10"><img class="w-12 h-12 mx-auto mb-2" src="https://skillicons.dev/icons?i=docker" alt="Docker Logo">Docker</div>
-                    <div class="skill-item text-center p-4 rounded-xl text-lg font-semibold glass-card" data-tilt data-tilt-max="10"><img class="w-12 h-12 mx-auto mb-2" src="https://skillicons.dev/icons?i=git" alt="Git Logo">Git/GitHub</div>
-                    <div class="skill-item text-center p-4 rounded-xl text-lg font-semibold glass-card" data-tilt data-tilt-max="10"><img class="w-12 h-12 mx-auto mb-2" src="https://skillicons.dev/icons?i=postman" alt="Postman Logo">Postman</div>
-                </div>
-            </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass-card rounded-2xl p-5 text-sm" data-aos="fade-up" data-aos-delay="50">
+          <i class="fa-solid fa-diagram-project text-accent-cyan text-xl mb-3"></i>
+          <h3 class="font-semibold mb-2 text-sm md:text-base">Building a Java Police Portal</h3>
+          <p class="text-slate-300 text-xs mb-3">
+            Deep dive into the MVC structure, request lifecycle, secure session handling, and database optimization for a multi-role police system.
+          </p>
+          <a href="#" class="text-accent-cyan text-xs font-semibold hover:underline">Read Case Study →</a>
         </div>
+
+        <div class="glass-card rounded-2xl p-5 text-sm" data-aos="fade-up" data-aos-delay="100">
+          <i class="fa-brands fa-react text-accent-cyan text-xl mb-3"></i>
+          <h3 class="font-semibold mb-2 text-sm md:text-base">MERN E-Commerce Architecture</h3>
+          <p class="text-slate-300 text-xs mb-3">
+            How I designed the API surface, handled authentication, indexing in MongoDB, and structured React components for clean separation of concerns.
+          </p>
+          <a href="#" class="text-accent-cyan text-xs font-semibold hover:underline">Read Case Study →</a>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 text-sm" data-aos="fade-up" data-aos-delay="150">
+          <i class="fa-solid fa-brain text-accent-cyan text-xl mb-3"></i>
+          <h3 class="font-semibold mb-2 text-sm md:text-base">DSA &amp; Problem-Solving Mindset</h3>
+          <p class="text-slate-300 text-xs mb-3">
+            My approach to tackling complex problems in arrays, trees, graphs, and DP — with a focus on readability, optimal complexity, and patterns.
+          </p>
+          <a href="#" class="text-accent-cyan text-xs font-semibold hover:underline">Read Case Study →</a>
+        </div>
+      </div>
     </section>
 
-    <section id="timeline" class="py-20 px-6 md:px-10 bg-[var(--secondary-bg)]/60 transition-colors duration-500">
-        <h2 class="text-4xl md:text-5xl font-bold text-center text-cyan-400 mb-16" data-aos="fade-up">Growth Timeline: Experience Progression</h2>
-        
-        <div class="max-w-3xl mx-auto relative pl-8">
-            
-            <div class="timeline-item relative mb-12" data-aos="fade-right">
-                <div class="timeline-dot"></div>
-                <div class="text-xl font-bold text-cyan-400">2023: Foundation & Core Skills</div>
-                <p class="text-white/80 mt-2">Mastered the fundamentals of <b>Core Java, OOP</b>, and relational data management using <b>JDBC/SQL</b>. Focused on DSA problem-solving (Initial 100+ problems).</p>
-                <div class="flex flex-wrap gap-2 mt-3">
-                    <span class="text-xs bg-indigo-500/50 px-2 py-1 rounded">Core Java</span>
-                    <span class="text-xs bg-indigo-500/50 px-2 py-1 rounded">OOP</span>
-                    <span class="text-xs bg-indigo-500/50 px-2 py-1 rounded">JDBC</span>
-                </div>
-            </div>
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements" class="max-w-6xl mx-auto px-4 md:px-6 py-16">
+      <div class="mb-10 text-center" data-aos="fade-up">
+        <h2 class="text-2xl md:text-3xl font-bold mb-2">
+          Certifications &amp; <span class="text-accent-cyan">Achievements</span>
+        </h2>
+      </div>
 
-            <div class="timeline-item relative mb-12" data-aos="fade-left">
-                <div class="timeline-dot"></div>
-                <div class="text-xl font-bold text-cyan-400">2024: Full Stack Java & Project Delivery</div>
-                <p class="text-white/80 mt-2">Transitioned to building full-stack applications using <b>Java EE (JSP/Servlets)</b> and <b>MySQL</b>. Launched major projects like the Police Portal, applying the <b>MVC architectural pattern</b> comprehensively.</p>
-                <div class="flex flex-wrap gap-2 mt-3">
-                    <span class="text-xs bg-green-500/50 px-2 py-1 rounded">Java EE</span>
-                    <span class="text-xs bg-green-500/50 px-2 py-1 rounded">JSP/Servlets</span>
-                    <span class="text-xs bg-green-500/50 px-2 py-1 rounded">MySQL</span>
-                    <span class="text-xs bg-green-500/50 px-2 py-1 rounded">Project Delivery</span>
-                </div>
-            </div>
-
-            <div class="timeline-item relative mb-12" data-aos="fade-right">
-                <div class="timeline-dot"></div>
-                <div class="text-xl font-bold text-cyan-400">2025: Modern Stacks, Cloud, and Architecture</div>
-                <p class="text-white/80 mt-2">Focused on high-demand stacks: **Spring Boot Microservices** and the **MERN** stack (React/Node/MongoDB). Introduced <b>Docker</b> and explored <b>AWS/Azure</b> for cloud-native deployment. Enrolled in <b>UpGrad Full Stack Course</b>.</p>
-                <div class="flex flex-wrap gap-2 mt-3">
-                    <span class="text-xs bg-red-500/50 px-2 py-1 rounded">Spring Boot</span>
-                    <span class="text-xs bg-red-500/50 px-2 py-1 rounded">MERN</span>
-                    <span class="text-xs bg-red-500/50 px-2 py-1 rounded">Microservices</span>
-                    <span class="text-xs bg-red-500/50 px-2 py-1 rounded">Docker/AWS</span>
-                </div>
-            </div>
-
+      <div class="grid md:grid-cols-2 gap-7">
+        <div class="glass-card rounded-2xl p-6" data-aos="fade-right">
+          <h3 class="font-semibold text-base md:text-lg mb-4 flex items-center">
+            <i class="fa-solid fa-certificate text-accent-cyan mr-3"></i>
+            Professional Certifications
+          </h3>
+          <ul class="space-y-3 text-xs md:text-sm text-slate-300">
+            <li class="flex items-center space-x-3">
+              <img src="https://skillicons.dev/icons?i=java" class="w-6 h-6" alt="">
+              <span><b>Full Stack Development Course</b> (UpGrad – Pursuing)</span>
+            </li>
+            <li class="flex items-center space-x-3">
+              <i class="fa-solid fa-award text-amber-400"></i>
+              <span><b>Core &amp; Advanced Java Proficiency</b> backed by 10+ mini-projects.</span>
+            </li>
+            <li class="flex items-center space-x-3">
+              <img src="https://skillicons.dev/icons?i=mysql" class="w-6 h-6" alt="">
+              <span><b>SQL &amp; Database Management</b> (Formal training and certified).</span>
+            </li>
+            <li class="flex items-center space-x-3">
+              <img src="https://skillicons.dev/icons?i=aws" class="w-6 h-6" alt="">
+              <span><b>Cloud Computing Fundamentals</b> with focus on AWS/Azure basics.</span>
+            </li>
+          </ul>
         </div>
+
+        <div class="glass-card rounded-2xl p-6" data-aos="fade-left">
+          <h3 class="font-semibold text-base md:text-lg mb-4 flex items-center">
+            <i class="fa-solid fa-trophy text-accent-cyan mr-3"></i>
+            Key Achievements
+          </h3>
+          <ul class="space-y-3 text-xs md:text-sm text-slate-300">
+            <li class="flex items-center space-x-3">
+              <i class="fa-solid fa-star text-yellow-400"></i>
+              <span><b>Best Project Design</b> – College-level tech fest for the Police Portal system.</span>
+            </li>
+            <li class="flex items-center space-x-3">
+              <i class="fa-solid fa-ranking-star text-accent-cyan"></i>
+              <span><b>300+ DSA Problems</b> solved across major platforms.</span>
+            </li>
+            <li class="flex items-center space-x-3">
+              <i class="fa-solid fa-fire text-red-500"></i>
+              <span>Active preparation for <b>TCS CodeVita</b> &amp; <b>Google Kick Start</b>.</span>
+            </li>
+            <li class="flex items-center space-x-3">
+              <i class="fa-solid fa-users text-emerald-400"></i>
+              <span><b>Peer mentorship</b> and knowledge-sharing within student developer circles.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <section id="projects" class="py-20 px-6 md:px-10">
-        <h2 class="text-4xl md:text-5xl font-bold text-center text-cyan-400 mb-12" data-aos="fade-up">Featured Projects <span class="text-white/70">(Data & Visuals)</span></h2>
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="max-w-6xl mx-auto px-4 md:px-6 py-16">
+      <div class="mb-10 text-center" data-aos="fade-up">
+        <h2 class="text-2xl md:text-3xl font-bold mb-2">
+          Trusted <span class="text-accent-cyan">Feedback</span>
+        </h2>
+        <p class="text-xs md:text-sm text-slate-400">
+          What mentors and peers say about my work ethic and technical depth.
+        </p>
+      </div>
 
-        <div class="max-w-6xl mx-auto space-y-16">
-            
-            <div class="glass-card p-6 md:p-10 rounded-xl lg:flex lg:space-x-10" data-aos="zoom-in">
-                <div class="lg:w-1/2 mb-6 lg:mb-0 relative">
-                    <div class="w-full h-64 bg-gray-800 rounded-lg flex items-center justify-center border-4 border-cyan-500/50">
-                        <i class="fa-solid fa-code-branch text-5xl text-cyan-400"></i>
-                        <span class="absolute top-2 right-2 text-xs bg-red-600 px-2 py-1 rounded">MVP</span>
-                    </div>
-                    <p class="text-center text-sm text-white/70 mt-2">Project Preview GIF / Screenshot</p>
-                </div>
-                
-                <div class="lg:w-1/2">
-                    <h3 class="text-3xl font-bold text-cyan-400 mb-4">Java Police Portal (Government Project)</h3>
-                    <p class="text-white/80 text-lg mb-4">A full-scale police management system, streamlining civilian reporting and officer administration using robust Java EE.</p>
-                    
-                    <div class="flex flex-wrap gap-4 mb-4">
-                        <span class="text-sm px-3 py-1 bg-green-600/70 rounded-full font-semibold">↑ 40ms Latency Reduction</span>
-                        <span class="text-sm px-3 py-1 bg-red-600/70 rounded-full font-semibold">↑ 3x Concurrent Users</span>
-                    </div>
-
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="text-xs bg-indigo-500/50 px-2 py-1 rounded">Java EE</span>
-                        <span class="text-xs bg-indigo-500/50 px-2 py-1 rounded">JSP/Servlets</span>
-                        <span class="text-xs bg-indigo-500/50 px-2 py-1 rounded">MySQL</span>
-                        <span class="text-xs bg-indigo-500/50 px-2 py-1 rounded">Custom MVC</span>
-                    </div>
-
-                    <div class="flex flex-wrap gap-4">
-                        <a href="#" class="px-5 py-2 bg-cyan-400 text-black font-semibold rounded-full hover:bg-cyan-300 transition-colors duration-300">
-                            <i class="fa-solid fa-up-right-from-square mr-2"></i>Live Demo
-                        </a>
-                        <a href="#" class="px-5 py-2 border border-cyan-400 text-cyan-300 font-semibold rounded-full hover:bg-cyan-400 hover:text-black transition-colors duration-300">
-                            <i class="fa-brands fa-github mr-2"></i>View Code
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="glass-card p-6 md:p-10 rounded-xl lg:flex lg:space-x-10 lg:flex-row-reverse" data-aos="zoom-in">
-                 <div class="lg:w-1/2 mb-6 lg:mb-0 relative">
-                    <div class="w-full h-64 bg-gray-800 rounded-lg flex items-center justify-center border-4 border-cyan-500/50">
-                        <i class="fa-solid fa-laptop-code text-5xl text-cyan-400"></i>
-                        <span class="absolute top-2 right-2 text-xs bg-green-600/70 px-2 py-1 rounded">In Progress</span>
-                    </div>
-                    <p class="text-center text-sm text-white/70 mt-2">Project Preview GIF / Screenshot</p>
-                </div>
-                
-                <div class="lg:w-1/2">
-                    <h3 class="text-3xl font-bold text-cyan-400 mb-4">MERN E-commerce Platform (Scalable Design)</h3>
-                    <p class="text-white/80 text-lg mb-4">Full-featured E-commerce app designed for high scalability, modern user experience, and real-time inventory tracking.</p>
-
-                     <div class="flex flex-wrap gap-4 mb-4">
-                        <span class="text-sm px-3 py-1 bg-green-600/70 rounded-full font-semibold">↑ 99.9% API Uptime</span>
-                        <span class="text-sm px-3 py-1 bg-red-600/70 rounded-full font-semibold">↓ 20% Hosting Cost (Projected)</span>
-                    </div>
-
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="text-xs bg-indigo-500/50 px-2 py-1 rounded">React.js</span>
-                        <span class="text-xs bg-indigo-500/50 px-2 py-1 rounded">Node/Express</span>
-                        <span class="text-xs bg-indigo-500/50 px-2 py-1 rounded">MongoDB</span>
-                        <span class="text-xs bg-indigo-500/50 px-2 py-1 rounded">JWT Auth</span>
-                    </div>
-
-                    <div class="flex flex-wrap gap-4">
-                        <a href="#" class="px-5 py-2 bg-cyan-400 text-black font-semibold rounded-full hover:bg-cyan-300 transition-colors duration-300">
-                            <i class="fa-solid fa-up-right-from-square mr-2"></i>Live Demo
-                        </a>
-                        <a href="#" class="px-5 py-2 border border-cyan-400 text-cyan-300 font-semibold rounded-full hover:bg-cyan-400 hover:text-black transition-colors duration-300">
-                            <i class="fa-brands fa-github mr-2"></i>View Code
-                        </a>
-                    </div>
-                </div>
-            </div>
-            
+      <div class="grid md:grid-cols-3 gap-6 text-xs md:text-sm">
+        <div class="glass-card rounded-2xl p-5" data-aos="fade-up" data-aos-delay="50">
+          <div class="text-amber-400 mb-2 text-sm">⭐⭐⭐⭐⭐</div>
+          <p class="italic text-slate-300 mb-3">
+            “Aditya is a highly dedicated developer who consistently delivers clean and maintainable code. His understanding of OOP and Java principles is outstanding.”
+          </p>
+          <p class="font-semibold text-accent-cyan">— Dr. S. K. Patil</p>
+          <p class="text-[0.7rem] text-slate-500">Head of Department (Computer Science)</p>
         </div>
+
+        <div class="glass-card rounded-2xl p-5" data-aos="fade-up" data-aos-delay="100">
+          <div class="text-amber-400 mb-2 text-sm">⭐⭐⭐⭐⭐</div>
+          <p class="italic text-slate-300 mb-3">
+            “I was impressed by his architectural mindset during the Police Portal project. He optimized database access and request flows like a seasoned engineer.”
+          </p>
+          <p class="font-semibold text-accent-cyan">— Rajesh Verma</p>
+          <p class="text-[0.7rem] text-slate-500">Full Stack Developer &amp; Peer</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5" data-aos="fade-up" data-aos-delay="150">
+          <div class="text-amber-400 mb-2 text-sm">⭐⭐⭐⭐⭐</div>
+          <p class="italic text-slate-300 mb-3">
+            “His ability to quickly grasp MERN while staying strong in Java is impressive. He is a strong fit for any team that values ownership and fast learning.”
+          </p>
+          <p class="font-semibold text-accent-cyan">— Anjali Rao</p>
+          <p class="text-[0.7rem] text-slate-500">UpGrad Mentor</p>
+        </div>
+      </div>
     </section>
 
-    <section id="case-studies" class="py-20 px-6 md:px-10 bg-[var(--secondary-bg)]/60 transition-colors duration-500">
-        <h2 class="text-4xl md:text-5xl font-bold text-center text-cyan-400 mb-12" data-aos="fade-up">Technical Deep Dive: Case Studies</h2>
-        <p class="text-center max-w-2xl mx-auto text-white/70 mb-10" data-aos="fade-up" data-aos-delay="100">Showcasing my technical depth, communication skills, and architectural thought process.</p>
-        
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            
-            <div class="glass-card p-6 rounded-xl" data-aos="fade-up" data-aos-delay="200">
-                <i class="fa-solid fa-diagram-project text-3xl text-cyan-400 mb-3"></i>
-                <h3 class="text-xl font-bold text-white mb-2">How I Built a Java Police Portal</h3>
-                <p class="text-white/70 text-sm">A deep dive into the MVC architecture, security implementation (JSP/Servlets), and performance optimization techniques used for a government-grade solution.</p>
-                <a href="#" class="text-cyan-400 hover:text-cyan-300 mt-3 inline-block font-semibold text-sm">Read Case Study →</a>
-            </div>
+    <!-- RESUME -->
+    <section id="resume-section" class="max-w-6xl mx-auto px-4 md:px-6 py-16">
+      <div class="glass-card rounded-2xl p-6 md:p-8 text-center" data-aos="zoom-in">
+        <i class="fa-solid fa-file-pdf text-4xl md:text-5xl text-accent-cyan mb-3"></i>
+        <h2 class="text-lg md:text-xl font-semibold mb-3">Full Resume &amp; Profile Snapshot</h2>
+        <p class="text-xs md:text-sm text-slate-300 mb-6 max-w-xl mx-auto">
+          Download my complete resume for a detailed view of skills, projects, education, and achievements. Available in multiple formats for your convenience.
+        </p>
 
-            <div class="glass-card p-6 rounded-xl" data-aos="fade-up" data-aos-delay="300">
-                <i class="fa-brands fa-react text-3xl text-cyan-400 mb-3"></i>
-                <h3 class="text-xl font-bold text-white mb-2">My MERN E-commerce Architecture</h3>
-                <p class="text-white/70 text-sm">Designing a scalable Node/Express backend with MongoDB, focused on REST API security, indexing for speed, and modern React component structure.</p>
-                <a href="#" class="text-cyan-400 hover:text-cyan-300 mt-3 inline-block font-semibold text-sm">Read Case Study →</a>
-            </div>
-
-            <div class="glass-card p-6 rounded-xl" data-aos="fade-up" data-aos-delay="400">
-                <i class="fa-solid fa-brain text-3xl text-cyan-400 mb-3"></i>
-                <h3 class="text-xl font-bold text-white mb-2">My DSA + Problem-solving Mindset</h3>
-                <p class="text-white/70 text-sm">A look at my approach to competitive programming, mastering complex data structures (Trees/Graphs), and applying efficient algorithms to real-world coding challenges.</p>
-                <a href="#" class="text-cyan-400 hover:text-cyan-300 mt-3 inline-block font-semibold text-sm">Read Case Study →</a>
-            </div>
-
+        <div class="flex flex-wrap justify-center gap-3 text-xs md:text-sm">
+          <a href="/assets/aditya_resume.pdf" download class="magnetic-btn inline-flex items-center px-5 py-3 rounded-full bg-accent-cyan text-slate-900 font-semibold">
+            <i class="fa-solid fa-file-arrow-down mr-2"></i> Download as PDF
+          </a>
+          <a href="#" class="magnetic-btn inline-flex items-center px-5 py-3 rounded-full border border-accent-cyan/70 text-accent-cyan font-semibold">
+            <i class="fa-solid fa-print mr-2"></i> Print View
+          </a>
+          <a href="#" class="magnetic-btn inline-flex items-center px-5 py-3 rounded-full border border-indigo-400 text-indigo-300 font-semibold">
+            <i class="fa-solid fa-file-word mr-2"></i> Download as DOCX
+          </a>
         </div>
+      </div>
     </section>
 
-    <section id="achievements" class="py-20 px-6 md:px-10">
-        <h2 class="text-4xl md:text-5xl font-bold text-center text-cyan-400 mb-12" data-aos="fade-up">Certifications & Achievements</h2>
-        
-        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
-            
-            <div class="glass-card p-8 rounded-xl" data-aos="fade-right">
-                <h3 class="text-3xl font-bold text-cyan-400 mb-5 border-b border-cyan-400/30 pb-2"><i class="fa-solid fa-certificate mr-2"></i> Professional Certifications</h3>
-                <ul class="space-y-4">
-                    <li class="flex items-center space-x-3 text-white/90">
-                        <img src="https://skillicons.dev/icons?i=java" class="w-8 h-8"/>
-                        <div><b>Full Stack Development Course</b> (UpGrad - Pursuing)</div>
-                    </li>
-                    <li class="flex items-center space-x-3 text-white/90">
-                        <i class="fa-solid fa-award text-yellow-500 text-2xl"></i>
-                        <div><b>Core & Advanced Java Proficiency</b> (10+ Mini-Projects)</div>
-                    </li>
-                    <li class="flex items-center space-x-3 text-white/90">
-                         <img src="https://skillicons.dev/icons?i=mysql" class="w-8 h-8"/>
-                        <div><b>SQL & Database Management</b> (Certified)</div>
-                    </li>
-                    <li class="flex items-center space-x-3 text-white/90">
-                        <img src="https://skillicons.dev/icons?i=aws" class="w-8 h-8"/>
-                        <div><b>Cloud Computing Fundamentals</b> (AWS/Azure Exploration)</div>
-                    </li>
-                </ul>
-            </div>
+    <!-- CONTACT -->
+    <section id="contact" class="max-w-6xl mx-auto px-4 md:px-6 py-16">
+      <div class="mb-10 text-center" data-aos="fade-up">
+        <h2 class="text-2xl md:text-3xl font-bold mb-2">
+          Let’s <span class="text-accent-cyan">Connect</span>
+        </h2>
+        <p class="text-xs md:text-sm text-slate-400">
+          Open to internships, full-time roles, and impactful collaborations.
+        </p>
+      </div>
 
-            <div class="glass-card p-8 rounded-xl" data-aos="fade-left">
-                <h3 class="text-3xl font-bold text-cyan-400 mb-5 border-b border-cyan-400/30 pb-2"><i class="fa-solid fa-trophy mr-2"></i> Key Achievements</h3>
-                <ul class="space-y-4">
-                    <li class="flex items-center space-x-3 text-white/90">
-                        <i class="fa-solid fa-star text-yellow-400 text-2xl"></i>
-                        <div><b>Best Project Design Award</b> in College-level Tech Fest (Police Portal).</div>
-                    </li>
-                    <li class="flex items-center space-x-3 text-white/90">
-                        <i class="fa-solid fa-ranking-star text-cyan-400 text-2xl"></i>
-                        <div><b>300+ Problems Solved</b> on LeetCode / CodeStudio (Strong DSA).</div>
-                    </li>
-                    <li class="flex items-center space-x-3 text-white/90">
-                         <i class="fa-solid fa-fire text-red-500 text-2xl"></i>
-                        <div><b>Competitive Prep:</b> Actively preparing for TCS CodeVita & Google Kick Start.</div>
-                    </li>
-                    <li class="flex items-center space-x-3 text-white/90">
-                         <i class="fa-solid fa-users text-green-500 text-2xl"></i>
-                        <div><b>Mentorship:</b> Guidance and knowledge sharing within the developer community.</div>
-                    </li>
-                </ul>
+      <div class="grid lg:grid-cols-2 gap-7">
+        <!-- Contact form (static) -->
+        <div class="glass-card rounded-2xl p-6 md:p-7" data-aos="fade-right">
+          <form class="space-y-4 text-xs md:text-sm">
+            <div>
+              <label for="name" class="block mb-1 text-slate-300">Name</label>
+              <input id="name" type="text" required
+                     class="w-full rounded-lg bg-slate-900/60 border border-slate-600 px-3 py-2 focus:outline-none focus:ring-1 focus:ring-accent-cyan text-slate-100 text-xs md:text-sm" />
             </div>
-            
+            <div>
+              <label for="email" class="block mb-1 text-slate-300">Email</label>
+              <input id="email" type="email" required
+                     class="w-full rounded-lg bg-slate-900/60 border border-slate-600 px-3 py-2 focus:outline-none focus:ring-1 focus:ring-accent-cyan text-slate-100 text-xs md:text-sm" />
+            </div>
+            <div>
+              <label for="message" class="block mb-1 text-slate-300">Message</label>
+              <textarea id="message" rows="4" required
+                        class="w-full rounded-lg bg-slate-900/60 border border-slate-600 px-3 py-2 focus:outline-none focus:ring-1 focus:ring-accent-cyan text-slate-100 text-xs md:text-sm"></textarea>
+            </div>
+            <button type="submit" class="magnetic-btn w-full inline-flex justify-center items-center px-4 py-3 rounded-full bg-accent-cyan text-slate-900 font-semibold">
+              Send Message <i class="fa-solid fa-paper-plane ml-2"></i>
+            </button>
+          </form>
+          <p class="text-[0.7rem] text-slate-500 mt-3">
+            (Form is static in this version. Hook it up with EmailJS, a backend, or a serverless function.)
+          </p>
         </div>
+
+        <!-- Quick contact cards -->
+        <div class="flex flex-col justify-center space-y-5" data-aos="fade-left">
+          <div class="glass-card rounded-2xl p-5 text-xs md:text-sm">
+            <h3 class="font-semibold mb-3">Quick Links</h3>
+            <div class="grid grid-cols-3 gap-3">
+              <a href="https://www.linkedin.com/in/aditya-chaudhari-b9767a36a/" target="_blank" class="glass-card rounded-xl p-3 flex flex-col items-center justify-center">
+                <i class="fa-brands fa-linkedin text-xl text-[#0A66C2] mb-1"></i>
+                <span class="text-[0.7rem]">LinkedIn</span>
+              </a>
+              <a href="https://github.com/chaudhari-aditya03" target="_blank" class="glass-card rounded-xl p-3 flex flex-col items-center justify-center">
+                <i class="fa-brands fa-github text-xl mb-1"></i>
+                <span class="text-[0.7rem]">GitHub</span>
+              </a>
+              <a href="mailto:adityachaudhariedu312005@gmail.com" class="glass-card rounded-xl p-3 flex flex-col items-center justify-center">
+                <i class="fa-solid fa-envelope text-xl text-red-500 mb-1"></i>
+                <span class="text-[0.7rem]">Email</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 text-xs md:text-sm space-y-1">
+            <h3 class="font-semibold mb-2">Contact Details</h3>
+            <p><span class="font-semibold">Email:</span> adityachaudhariedu312005@gmail.com</p>
+            <p><span class="font-semibold">Phone:</span> +91 77096 48063</p>
+            <p class="text-[0.7rem] text-slate-500 mt-1">
+              Based in India • Open to remote &amp; relocation for the right opportunity.
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="testimonials" class="py-20 px-6 md:px-10 bg-[var(--secondary-bg)]/60 transition-colors duration-500">
-        <h2 class="text-4xl md:text-5xl font-bold text-center text-cyan-400 mb-12" data-aos="fade-up">Trusted Feedback: Testimonials</h2>
-        
-        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-            
-            <div class="glass-card p-6 rounded-xl" data-aos="fade-up" data-aos-delay="100">
-                <div class="text-yellow-400 mb-3 text-xl">⭐⭐⭐⭐⭐</div>
-                <p class="italic text-white/80 mb-4">"Aditya is a highly dedicated developer who always delivers high-quality, clean, and maintainable code. His grasp of OOP is exceptional."</p>
-                <div class="font-bold text-cyan-400">— Dr. S. K. Patil</div>
-                <div class="text-sm text-white/60">Head of Department (Computer Science)</div>
-            </div>
+  </main>
 
-            <div class="glass-card p-6 rounded-xl" data-aos="fade-up" data-aos-delay="200">
-                <div class="text-yellow-400 mb-3 text-xl">⭐⭐⭐⭐⭐</div>
-                <p class="italic text-white/80 mb-4">"I was impressed by his architectural mindset during the Police Portal project. He optimized our database interaction perfectly, a true problem-solver."</p>
-                <div class="font-bold text-cyan-400">— Rajesh Verma</div>
-                <div class="text-sm text-white/60">Fellow Full Stack Developer & Peer</div>
-            </div>
+  <!-- Back to top -->
+  <button id="backToTop" class="fixed bottom-5 right-5 z-40 bg-accent-cyan text-slate-900 rounded-full w-10 h-10 flex items-center justify-center shadow-glow transform translate-y-4">
+    <i class="fa-solid fa-arrow-up text-xs"></i>
+  </button>
 
-            <div class="glass-card p-6 rounded-xl" data-aos="fade-up" data-aos-delay="300">
-                <div class="text-yellow-400 mb-3 text-xl">⭐⭐⭐⭐⭐</div>
-                <p class="italic text-white/80 mb-4">"His ability to quickly learn the MERN stack while maintaining proficiency in Java is remarkable. A strong candidate for any dynamic tech team."</p>
-                <div class="font-bold text-cyan-400">— Anjali Rao</div>
-                <div class="text-sm text-white/60">UpGrad Course Mentor</div>
-            </div>
-            
-        </div>
-    </section>
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800 mt-10">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 py-5 text-[0.7rem] md:text-xs flex flex-col md:flex-row items-center justify-between gap-2 text-slate-500">
+      <p>© 2025 Aditya Chaudhari. Built with ❤️, Tailwind, and scalable code.</p>
+      <p>Stack: Java • Spring Boot • Java EE • MERN • Docker • MySQL • MongoDB</p>
+    </div>
+  </footer>
 
-    <section id="resume-section" class="py-20 px-6 md:px-10">
-        <h2 class="text-4xl md:text-5xl font-bold text-center text-cyan-400 mb-12" data-aos="fade-up">Full Resume & CV Builder</h2>
-        
-        <div class="max-w-4xl mx-auto glass-card p-8 rounded-xl text-center">
-            <i class="fa-solid fa-file-pdf text-6xl text-cyan-400 mb-4"></i>
-            <p class="text-xl text-white/90 mb-6">Access my detailed professional experience, technical skills, and educational background instantly.</p>
-            
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="/assets/aditya_resume.pdf" download class="magnetic px-8 py-3 bg-cyan-400 text-black font-bold rounded-full hover:bg-cyan-300 transition-colors duration-300">
-                    <i class="fa-solid fa-file-arrow-down mr-2"></i> Download as PDF
-                </a>
-                <a href="#" class="magnetic px-8 py-3 border-2 border-cyan-400 text-cyan-300 rounded-full hover:bg-cyan-400 hover:text-black transition-colors duration-300">
-                    <i class="fa-solid fa-print mr-2"></i> Direct Print View
-                </a>
-                <a href="#" class="magnetic px-8 py-3 border-2 border-indigo-400 text-indigo-300 rounded-full hover:bg-indigo-400 hover:text-black transition-colors duration-300">
-                    <i class="fa-solid fa-file-word mr-2"></i> Download as DOCX
-                </a>
-            </div>
-        </div>
-    </section>
+  <!-- AOS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
-
-    <section id="contact" class="py-20 px-6 md:px-10 bg-[var(--secondary-bg)]/60 transition-colors duration-500">
-        <h2 class="text-4xl md:text-5xl font-bold text-center text-cyan-400 mb-12" data-aos="fade-up">Get in Touch</h2>
-
-        <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10">
-            
-            <form id="contact-form" class="glass-card p-8 rounded-xl space-y-6" data-aos="fade-right">
-                <p id="form-message" class="text-center font-semibold hidden"></p>
-                <div>
-                    <label for="user_name" class="block text-white/80 mb-2">Name</label>
-                    <input type="text" id="user_name" name="user_name" required class="w-full p-3 rounded-lg bg-white/10 border border-cyan-400/20 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all duration-300" placeholder="Your Full Name">
-                </div>
-                <div>
-                    <label for="user_email" class="block text-white/80 mb-2">Email</label>
-                    <input type="email" id="user_email" name="user_email" required class="w-full p-3 rounded-lg bg-white/10 border border-cyan-400/20 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all duration-300" placeholder="your.email@example.com">
-                </div>
-                <div>
-                    <label for="message" class="block text-white/80 mb-2">Message</label>
-                    <textarea id="message" name="message" rows="5" required class="w-full p-3 rounded-lg bg-white/10 border border-cyan-400/20 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all duration-300" placeholder="Let's discuss an opportunity..."></textarea>
-                </div>
-                <button type="submit" class="magnetic px-8 py-4 bg-cyan-400 text-black font-bold rounded-full w-full hover:bg-cyan-300 transition-all duration-300 transform hover:-translate-y-1 hover:scale-105">
-                    Send Message <i class="fa-solid fa-paper-plane ml-2"></i>
-                </button>
-            </form>
-
-            <div class="p-8 rounded-xl space-y-6 flex flex-col justify-center items-center" data-aos="fade-left">
-                 <h3 class="text-2xl font-bold text-cyan-400 mb-4 border-b border-cyan-400/30 pb-2 w-full text-center">Quick Connect Links</h3>
-                <div class="grid grid-cols-3 gap-6 w-full max-w-sm">
-                    <a href="https://linkedin.com/in/your_profile" target="_blank" class="glass-card p-4 rounded-xl flex flex-col items-center social-icon" style="--accent-blue: #0a66c2;">
-                        <i class="fa-brands fa-linkedin text-4xl mb-2 text-blue-500"></i>
-                        <span class="text-sm">LinkedIn</span>
-                    </a>
-                    <a href="https://github.com/chaudhari-aditya03" target="_blank" class="glass-card p-4 rounded-xl flex flex-col items-center social-icon" style="--accent-blue: #fff;">
-                        <i class="fa-brands fa-github text-4xl mb-2 text-white"></i>
-                        <span class="text-sm">GitHub</span>
-                    </a>
-                    <a href="mailto:adityachaudhariedu312005@gmail.com" class="glass-card p-4 rounded-xl flex flex-col items-center social-icon" style="--accent-blue: #ea4335;">
-                        <i class="fa-solid fa-envelope text-4xl mb-2 text-red-500"></i>
-                        <span class="text-sm">Email</span>
-                    </a>
-                </div>
-                <p class="text-white/70 mt-4">Email: adityachaudhariedu312005@gmail.com</p>
-                <p class="text-white/70">Phone: +91 XXXXX XXXXX</p>
-            </div>
-
-        </div>
-    </section>
-
-    <button id="back-to-top" class="fixed bottom-6 right-6 p-4 bg-cyan-400 text-black rounded-full shadow-lg opacity-0 transition-opacity duration-300 z-50 hover:bg-cyan-300">
-        <i class="fa-solid fa-arrow-up"></i>
-    </button>
-
-
-    <footer class="py-8 text-center text-blue-300/60 text-sm border-t border-white/10 mt-10">
-        <p>&copy; 2025 Aditya Chaudhari. Premium Solutions Portfolio. Built with <span class="text-red-500">&hearts;</span> and scalable code.</p>
-    </footer>
-
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="js/script.js"></script>
+  <!-- Main Script -->
+  <script src="js/script.js"></script>
 </body>
 </html>
